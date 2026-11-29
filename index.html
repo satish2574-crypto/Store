@@ -1,1 +1,205 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Lakshmi Durga Fancy & General Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar" style="flex-wrap: wrap; gap: 12px;">
+        <div class="brand" onclick="switchPanel('customer')" style="cursor: pointer;">
+            <h1 style="font-size: 1.05rem; line-height: 1.3; color: var(--gold);">Sri Lakshmi Durga Fancy & General Store</h1>
+            <span style="font-size: 0.72rem; color: #bbb;">📍 Yernagudem - Nidadavolu Road</span>
+        </div>
+
+        <div class="nav-actions" style="display: flex; gap: 8px; align-items: center;">
+            <button id="btnCustomer" class="nav-btn active" onclick="switchPanel('customer')">Store</button>
+            <button class="nav-btn" onclick="openCreatorModal()" style="border-color: var(--gold); color: var(--gold); font-weight: bold;">Developer</button>
+            <button id="btnOwner" class="nav-btn" onclick="handleOwnerClick()">Owner</button>
+            <div class="cart-badge">🛒 <span id="cartCount">0</span></div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- CUSTOMER PANEL                             -->
+    <!-- ========================================== -->
+    <main id="customerPanel" class="panel active">
+        <div class="section-header" style="background: var(--card-bg); padding: 15px; border-radius: 10px; margin-bottom: 18px; border: 1px solid var(--border);">
+            <h2 style="color: var(--gold); margin-bottom: 12px;">Our Products</h2>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <!-- Search Bar -->
+                <input type="text" id="productSearchInput" placeholder="🔍 Search products by name..." oninput="filterProductsBySearch()" style="width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); font-size: 0.9rem;">
+                
+                <!-- Category Filter Bar (Synced with Owner Panel Categories) -->
+                <div id="categoryFilterBar" class="filter-bar"></div>
+            </div>
+        </div>
+
+        <div id="customerProductGrid" class="product-grid"></div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- OWNER PANEL                                -->
+    <!-- ========================================== -->
+    <main id="ownerPanel" class="panel">
+        <div class="owner-top-bar">
+            <h2>Owner Dashboard</h2>
+            <div class="owner-security-btns">
+                <button class="sec-btn" onclick="openLoginDetailsModal()">📋 Login Logs</button>
+                <button class="sec-btn" onclick="openChangePassModal()">🔑 Password</button>
+            </div>
+        </div>
+
+        <!-- 1. Manage Categories -->
+        <section class="admin-card">
+            <h3>1. Add New Category</h3>
+            <div class="inline-form">
+                <input type="text" id="newCategoryInput" placeholder="e.g. Cosmetics, Gifts">
+                <button onclick="addCategory()">Add</button>
+            </div>
+        </section>
+
+        <!-- 2. Add / Edit Product -->
+        <section class="admin-card">
+            <h3 id="formTitle">2. Add New Product</h3>
+            <input type="hidden" id="editIndex" value="-1">
+
+            <label>Category</label>
+            <select id="productCategorySelect"></select>
+
+            <label>Product Name</label>
+            <input type="text" id="productName" placeholder="Enter product name">
+
+            <label>Price (₹)</label>
+            <input type="number" id="productPrice" placeholder="Enter price">
+
+            <label>Description (Optional)</label>
+            <textarea id="productDesc" rows="2" placeholder="Short details about product..."></textarea>
+
+            <label>Product Photo</label>
+            <input type="file" id="productImageInput" accept="image/*" onchange="handleImageSelect(event)">
+            <img id="imagePreview" class="img-preview" alt="Preview" style="display: none;">
+
+            <div id="uploadStatus" style="display: none;"></div>
+
+            <div class="form-btns">
+                <button id="submitProductBtn" class="primary-btn" onclick="uploadProduct()">Upload Product</button>
+                <button id="cancelEditBtn" class="secondary-btn" style="display: none;" onclick="resetForm()">Cancel</button>
+            </div>
+        </section>
+
+        <!-- 3. Manage Existing Products -->
+        <section class="admin-card">
+            <h3>3. Manage Uploaded Products</h3>
+            <div id="ownerProductList" class="owner-list"></div>
+        </section>
+    </main>
+
+    <!-- Footer (Shop Owner Details + Developer Credit) -->
+    <footer class="footer" style="margin-top: 30px; padding: 16px; background: var(--card-bg); border-top: 1px solid var(--border); text-align: center;">
+        <p style="color: var(--gold); font-weight: bold; font-size: 1rem; margin-bottom: 4px;">
+            Sri Lakshmi Durga Fancy & General Store
+        </p>
+        <p style="color: #bbb; font-size: 0.85rem; margin-bottom: 8px;">
+            📍 Yernagudem - Nidadavolu Road
+        </p>
+        <p style="color: #fff; font-size: 0.9rem; margin-bottom: 6px;">
+            👤 Shop Owner: <strong>Ranjith Prajapati</strong>
+        </p>
+        <p style="font-size: 0.95rem; margin-bottom: 12px;">
+            📞 Call: <a href="tel:+919110389801" style="color: var(--gold); font-weight: bold; text-decoration: none;">+91 9110389801</a>
+        </p>
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 10px 0;">
+        <div onclick="openCreatorModal()" style="cursor: pointer; font-size: 0.85rem; color: #999;">
+            Created by <strong style="color: var(--gold);">Satish</strong>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODALS                                     -->
+    <!-- ========================================== -->
+
+    <!-- Owner Login Modal -->
+    <div id="ownerLoginModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Owner Login</h3>
+            <input type="tel" id="loginPhone" maxlength="10" placeholder="Enter 10-digit Phone Number">
+            <input type="password" id="loginPass" placeholder="Enter Owner Password">
+            <p id="loginError" class="error-text"></p>
+            <div class="modal-btns">
+                <button class="primary-btn" onclick="verifyOwnerLogin()">Login</button>
+                <button class="secondary-btn" onclick="closeModals()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePassModal" class="modal">
+        <div class="modal-content">
+            <h3>🔑 Change Password</h3>
+            <input type="password" id="oldPassInput" placeholder="Current Password">
+            <input type="password" id="newPassInput" placeholder="New Password">
+            <input type="password" id="confirmNewPassInput" placeholder="Confirm New Password">
+            <p id="changePassMsg" class="error-text"></p>
+            <div class="modal-btns">
+                <button class="primary-btn" onclick="saveNewPassword()">Update</button>
+                <button class="secondary-btn" onclick="closeModals()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login History Modal -->
+    <div id="loginDetailsModal" class="modal">
+        <div class="modal-content">
+            <h3>📋 Owner Login History</h3>
+            <div id="detailsPassSection">
+                <input type="password" id="detailsPassInput" placeholder="Enter Owner Password to View">
+                <p id="detailsPassError" class="error-text"></p>
+                <div class="modal-btns">
+                    <button class="primary-btn" onclick="verifyDetailsPass()">Unlock</button>
+                    <button class="secondary-btn" onclick="closeModals()">Close</button>
+                </div>
+            </div>
+            <div id="detailsListSection" style="display: none;">
+                <div id="loginLogsContainer" class="logs-box"></div>
+                <button class="secondary-btn" style="width: 100%; margin-top: 10px;" onclick="closeModals()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Creator Modal (Developer Details) -->
+    <div id="creatorModal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <h3 style="color: var(--gold);">✨ App Developer</h3>
+            <p style="margin: 10px 0; color: #ddd;">Designed & Developed by <strong>Satish</strong></p>
+            <div style="text-align: left; background: var(--input-bg); padding: 12px; border-radius: 8px; margin-top: 12px; border: 1px solid var(--border);">
+                <p style="margin-bottom: 8px; font-size: 0.9rem;">
+                    📸 <strong>Instagram:</strong> <a href="https://instagram.com/2574__satish" target="_blank" style="color: var(--gold); text-decoration: none;">@2574__satish</a>
+                </p>
+                <p style="font-size: 0.9rem;">
+                    📧 <strong>Email:</strong> <a href="mailto:satish63053@gmail.com" style="color: var(--gold); text-decoration: none;">satish63053@gmail.com</a>
+                </p>
+            </div>
+            <button class="primary-btn" style="width: 100%; margin-top: 16px;" onclick="closeModals()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Live Search Filter for Customer Products
+        function filterProductsBySearch() {
+            const query = document.getElementById('productSearchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('#customerProductGrid .product-card');
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
