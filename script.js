@@ -2,7 +2,7 @@
 // CONFIGURATION & STORAGE
 // ==========================================
 const DEFAULT_PASSWORD = "1234";
-const IMGBB_API_KEY = "6f679948188b6e8407d1ec8188240df1";
+const IMGBB_API_KEY = "136e7eed97adf36801caed6663b4aff2";
 
 function getOwnerPassword() {
     return localStorage.getItem('store_owner_password') || DEFAULT_PASSWORD;
