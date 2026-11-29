@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Lakshmi Durga Fancy & General Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand-area">
+            <span class="creator-tag">Created by Satish</span>
+            <h1>🛍️ My Online Store</h1>
+        </div>
+        
+        <button class="creator-info-btn" onclick="openCreatorModal()">👨‍💻 Creator Details</button>
+
+        <div class="nav-btns">
+            <button id="btnCustomer" class="active" onclick="switchPanel('customer')">Customer (<span id="cartCount">0</span>)</button>
+            <button id="btnOwner" onclick="handleOwnerClick()">Owner Panel</button>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- CUSTOMER PANEL -->
+        <div id="customerPanel" class="panel active">
+            <div class="filter-bar" id="categoryFilterBar"></div>
+            <div class="product-grid" id="customerProductGrid"></div>
+        </div>
+
+        <!-- OWNER PANEL -->
+        <div id="ownerPanel" class="panel">
+            
+            <!-- 1. Add Category -->
+            <div class="owner-card">
+                <h2>1. Add Category</h2>
+                <div class="cat-row">
+                    <input type="text" id="newCategoryInput" placeholder="Ex: Fancy Items, Cosmetics...">
+                    <button onclick="addCategory()">+ Add</button>
+                </div>
+            </div>
+
+            <!-- 2. Add / Edit Product -->
+            <div class="owner-card">
+                <h2 id="formTitle">2. Add New Product</h2>
+                <input type="hidden" id="editIndex" value="-1">
+                
+                <div class="form-group">
+                    <label>Select Category</label>
+                    <select id="productCategorySelect"></select>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Photo (Gallery or Camera)</label>
+                    <div class="photo-options">
+                        <label class="photo-btn">
+                            🖼️ Choose from Gallery
+                            <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImageSelect(event)">
+                        </label>
+                        <label class="photo-btn">
+                            📷 Open Camera
+                            <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImageSelect(event)">
+                        </label>
+                    </div>
+                    <img id="imagePreview" alt="Preview">
+                </div>
+
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" placeholder="Enter product name">
+                </div>
+
+                <div class="form-group">
+                    <label>Product Price (₹)</label>
+                    <input type="number" id="productPrice" placeholder="Enter price (e.g. 250)">
+                </div>
+
+                <div class="form-group">
+                    <label>Product Details / Description</label>
+                    <textarea id="productDesc" rows="2" placeholder="Size, color, quality details..."></textarea>
+                </div>
+
+                <button id="submitProductBtn" class="upload-submit-btn" onclick="uploadProduct()">Upload Product</button>
+                <button id="cancelEditBtn" class="cancel-edit-btn" onclick="resetForm()" style="display:none;">Cancel Edit</button>
+
+                <!-- Done / Unsuccessful Status Box -->
+                <div id="uploadStatus"></div>
+            </div>
+
+            <!-- 3. Manage Uploaded Products (Edit / Delete) -->
+            <div class="owner-card">
+                <h2>3. Manage Products (Edit / Delete)</h2>
+                <div id="ownerProductList" class="owner-product-list"></div>
+            </div>
+
+            <!-- Bottom Security & Login Controls -->
+            <div class="login-details-footer">
+                <button class="small-login-details-btn" onclick="openLoginDetailsModal()">🔒 Login Details</button>
+                <button class="small-login-details-btn" onclick="openChangePassModal()">🔑 Change Password</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CREATOR DETAILS MODAL -->
+    <div id="creatorModal" class="modal-overlay">
+        <div class="modal-box" style="text-align: center;">
+            <h3>👨‍💻 App Creator Details</h3>
+            <p class="modal-sub">Designed & Developed by <strong>Satish</strong></p>
+            <div class="creator-card-info">
+                <p>📸 <strong>Instagram:</strong> <a href="https://instagram.com/2574__satish" target="_blank">@2574__satish</a></p>
+                <p>📧 <strong>Email:</strong> <a href="mailto:satish63053@gmail.com">satish63053@gmail.com</a></p>
+            </div>
+            <button class="modal-confirm" style="width:100%; margin-top:15px;" onclick="closeModals()">Close</button>
+        </div>
+    </div>
+
+    <!-- OWNER LOGIN MODAL -->
+    <div id="ownerLoginModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>🔐 Owner Panel Login</h3>
+            <p class="modal-sub">Enter your phone number & password to continue</p>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="loginPhone" placeholder="Enter 10-digit phone number" maxlength="10">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPass" placeholder="Enter password">
+            </div>
+            <div id="loginError" class="modal-error"></div>
+            <div class="modal-actions">
+                <button class="modal-cancel" onclick="closeModals()">Cancel</button>
+                <button class="modal-confirm" onclick="verifyOwnerLogin()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHANGE PASSWORD MODAL -->
+    <div id="changePassModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>🔑 Change Password</h3>
+            <p class="modal-sub">Update your Owner Panel password</p>
+            <div class="form-group">
+                <label>Old Password</label>
+                <input type="password" id="oldPassInput" placeholder="Enter current password">
+            </div>
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPassInput" placeholder="Enter new password">
+            </div>
+            <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="confirmNewPassInput" placeholder="Re-enter new password">
+            </div>
+            <div id="changePassMsg" class="modal-error"></div>
+            <div class="modal-actions">
+                <button class="modal-cancel" onclick="closeModals()">Cancel</button>
+                <button class="modal-confirm" onclick="saveNewPassword()">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN DETAILS VIEWER MODAL -->
+    <div id="loginDetailsModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>📋 Login History</h3>
+            <div id="detailsPassSection">
+                <p class="modal-sub">Enter password to view logged-in phone numbers</p>
+                <div class="form-group">
+                    <input type="password" id="detailsPassInput" placeholder="Enter password">
+                </div>
+                <div id="detailsPassError" class="modal-error"></div>
+                <div class="modal-actions">
+                    <button class="modal-cancel" onclick="closeModals()">Close</button>
+                    <button class="modal-confirm" onclick="verifyDetailsPass()">View Details</button>
+                </div>
+            </div>
+            <div id="detailsListSection" style="display:none;">
+                <div id="loginLogsContainer" class="logs-list"></div>
+                <button class="modal-cancel" style="width:100%; margin-top:12px;" onclick="closeModals()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
