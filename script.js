@@ -6,7 +6,7 @@ const CLOUDINARY_CLOUD_NAME = "sbqlhjjy";
 const CLOUDINARY_UPLOAD_PRESET = "StorePreset";
 
 const SUPABASE_URL = "https://glbihegkgjktxjfjtuzb.supabase.co";
-const SUPABASE_KEY = "sb_publishable_E7MrQCYooz9UmUmIBwLFcw_gMVp-U6G";
+const SUPABASE_KEY = "sb_publishable_OQLpy7Tn-g0bk8ZUP16Heg_NdOL51RJ";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 function getOwnerPassword() {
