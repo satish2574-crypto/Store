@@ -453,4 +453,3 @@ function addToCart(name, price) {
 
 // Start App
 init();
-
