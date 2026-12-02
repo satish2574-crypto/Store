@@ -453,3 +453,37 @@ function addToCart(name, price) {
 
 // Start App
 init();
+
+// Shop Owner WhatsApp Number (Country code 91 tho)
+const OWNER_WHATSAPP = "919110389801";
+
+// Full screen modal open chese function
+function openImageModal(imageUrl, productName, productPrice) {
+  document.getElementById("modalProductImg").src = imageUrl;
+  document.getElementById("modalProductName").innerText = productName;
+  document.getElementById("modalProductPrice").innerText = "₹" + productPrice;
+
+  // WhatsApp button click event set cheyadam
+  const whatsappBtn = document.getElementById("modalWhatsappBtn");
+  whatsappBtn.onclick = function () {
+    orderViaWhatsApp(productName, productPrice, imageUrl);
+  };
+
+  document.getElementById("imageModal").style.display = "flex";
+}
+
+// Modal close chese function
+function closeImageModal() {
+  document.getElementById("imageModal").style.display = "none";
+}
+
+// WhatsApp ki order message pampiche function
+function orderViaWhatsApp(name, price, imgUrl) {
+  const message = `Hello Sri Lakshmi Durga Fancy & General Store,\n\nI want to order this product:\n*Product:* ${name}\n*Price:* ₹${price}\n*Photo:* ${imgUrl}\n\nPlease confirm availability.`;
+  
+  const encodedMsg = encodeURIComponent(message);
+  const whatsappUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodedMsg}`;
+  
+  window.open(whatsappUrl, "_blank");
+}
+
