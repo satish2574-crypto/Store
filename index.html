@@ -117,7 +117,22 @@
         <hr style="border: 0; border-top: 1px solid var(--border); margin: 10px 0;">
         <div onclick="openCreatorModal()" style="cursor: pointer; font-size: 0.85rem; color: #999;">
             Created by <strong style="color: var(--gold);">Satish</strong>
-        </div>
+        </div> 
+        <!-- Full-Screen Image & Order Modal -->
+<div id="imageModal" class="modal-overlay" onclick="closeImageModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close-btn" onclick="closeImageModal()">&times;</span>
+    <img id="modalProductImg" src="" alt="Product Full View" />
+    <div class="modal-details">
+      <h3 id="modalProductName"></h3>
+      <p id="modalProductPrice"></p>
+      <button id="modalWhatsappBtn" class="whatsapp-order-btn">
+        Order on WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
     </footer>
 
     <!-- ========================================== -->
