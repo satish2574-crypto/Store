@@ -432,15 +432,22 @@ function renderCustomerProducts() {
         const card = document.createElement('div');
         card.className = 'product-card';
         card.innerHTML = `
-            <img src="${item.image}" alt="${item.name}">
-            <div class="product-info">
-                <div class="product-cat">${item.category}</div>
-                <div class="product-title">${item.name}</div>
-                <div class="product-desc">${item.description || ''}</div>
-                <div class="product-price">₹${item.price}</div>
-                <button class="add-cart-btn" onclick="addToCart('${item.name}', '${item.price}')">Add to Cart 🛒</button>
-            </div>
-        `;
+            // Example product card rendering
+`
+<div class="product-card">
+  <img 
+    src="${product.image_url}" 
+    alt="${product.name}" 
+    style="cursor: pointer;"
+    onclick="openImageModal('${product.image_url}', '${product.name}', '${product.price}')" 
+  />
+  <h4>${product.name}</h4>
+  <p>₹${product.price}</p>
+  <button class="whatsapp-order-btn" onclick="orderViaWhatsApp('${product.name}', '${product.price}', '${product.image_url}')">
+    Order on WhatsApp
+  </button>
+</div>
+`
         grid.appendChild(card);
     });
 }
