@@ -431,23 +431,18 @@ function renderCustomerProducts() {
     filtered.forEach(item => {
         const card = document.createElement('div');
         card.className = 'product-card';
-        card.innerHTML = `
-            // Example product card rendering
-`
-<div class="product-card">
-  <img 
-    src="${product.image_url}" 
-    alt="${product.name}" 
-    style="cursor: pointer;"
-    onclick="openImageModal('${product.image_url}', '${product.name}', '${product.price}')" 
-  />
-  <h4>${product.name}</h4>
-  <p>₹${product.price}</p>
-  <button class="whatsapp-order-btn" onclick="orderViaWhatsApp('${product.name}', '${product.price}', '${product.image_url}')">
-    Order on WhatsApp
-  </button>
-</div>
-`
+                card.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" style="cursor: pointer;" onclick="openImageModal('${item.image}', '${item.name.replace(/'/g, "\\'")}', '${item.price}')">
+            <div class="product-info">
+                <div class="product-cat">${item.category}</div>
+                <div class="product-title">${item.name}</div>
+                <div class="product-desc">${item.description || ''}</div>
+                <div class="product-price">₹${item.price}</div>
+                <button class="add-cart-btn" onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price})">Add to Cart 🛒</button>
+                <button class="whatsapp-order-btn" style="margin-top:8px;" onclick="orderViaWhatsApp('${item.name.replace(/'/g, "\\'")}', '${item.price}', '${item.image}')">Order on WhatsApp</button>
+            </div>
+        `;
+
         grid.appendChild(card);
     });
 }
